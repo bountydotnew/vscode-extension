@@ -23,8 +23,17 @@ export interface Bounty {
   bookmarked?: boolean;
 }
 
-export type BountyStatus = 'draft' | 'open' | 'in_progress' | 'completed' | 'cancelled';
-export type BountyDifficulty = 'beginner' | 'intermediate' | 'advanced' | 'expert';
+export type BountyStatus =
+  | "draft"
+  | "open"
+  | "in_progress"
+  | "completed"
+  | "cancelled";
+export type BountyDifficulty =
+  | "beginner"
+  | "intermediate"
+  | "advanced"
+  | "expert";
 
 export interface FetchBountiesParams {
   page?: number;
@@ -73,23 +82,23 @@ export interface BountyDetail {
 }
 
 export type MessageType =
-  | 'login'
-  | 'logout'
-  | 'fetchBounties'
-  | 'fetchBountyDetail'
-  | 'toggleVote'
-  | 'toggleBookmark'
-  | 'toggleCommentLike'
-  | 'openBounty'
-  | 'refresh'
-  | 'loginStarted'
-  | 'loginError'
-  | 'bountiesLoaded'
-  | 'bountyDetailLoaded'
-  | 'voteToggled'
-  | 'bookmarkToggled'
-  | 'commentLikeToggled'
-  | 'error';
+  | "login"
+  | "logout"
+  | "fetchBounties"
+  | "fetchBountyDetail"
+  | "toggleVote"
+  | "toggleBookmark"
+  | "toggleCommentLike"
+  | "openBounty"
+  | "refresh"
+  | "loginStarted"
+  | "loginError"
+  | "bountiesLoaded"
+  | "bountyDetailLoaded"
+  | "voteToggled"
+  | "bookmarkToggled"
+  | "commentLikeToggled"
+  | "error";
 
 export interface VSCode {
   postMessage(message: WebviewMessage): void;

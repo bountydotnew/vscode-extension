@@ -1,10 +1,10 @@
-import type { VSCode } from '../types';
+import type { VSCode } from "../types";
 
 class VSCodeAPIWrapper {
   private readonly vsCodeApi: VSCode | undefined;
 
   constructor() {
-    if (typeof acquireVsCodeApi === 'function') {
+    if (typeof acquireVsCodeApi === "function") {
       this.vsCodeApi = acquireVsCodeApi();
     }
   }
@@ -13,7 +13,7 @@ class VSCodeAPIWrapper {
     if (this.vsCodeApi) {
       this.vsCodeApi.postMessage(message);
     } else {
-      console.log('[VSCode API] Message would be sent:', message);
+      console.log("[VSCode API] Message would be sent:", message);
     }
   }
 

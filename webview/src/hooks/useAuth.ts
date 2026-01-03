@@ -1,6 +1,6 @@
-import { useState, useCallback } from 'react';
-import { useVSCodeMessage, useSendMessage } from './use-vscode-message';
-import type { WebviewMessage } from '../types';
+import { useState, useCallback } from "react";
+import { useVSCodeMessage, useSendMessage } from "./use-vscode-message";
+import type { WebviewMessage } from "../types";
 
 export function useAuth() {
   const [isLoggingIn, setIsLoggingIn] = useState(false);
@@ -10,25 +10,25 @@ export function useAuth() {
   useVSCodeMessage(
     useCallback((message: WebviewMessage) => {
       switch (message.type) {
-        case 'loginStarted':
+        case "loginStarted":
           setIsLoggingIn(true);
           setLoginError(null);
           break;
-        case 'loginError':
+        case "loginError":
           setIsLoggingIn(false);
-          setLoginError(message.message || 'Login failed');
+          setLoginError(message.message || "Login failed");
           break;
       }
-    }, [])
+    }, []),
   );
 
   const login = useCallback(() => {
     setLoginError(null);
-    sendMessage('login');
+    sendMessage("login");
   }, [sendMessage]);
 
   const logout = useCallback(() => {
-    sendMessage('logout');
+    sendMessage("logout");
   }, [sendMessage]);
 
   return {
