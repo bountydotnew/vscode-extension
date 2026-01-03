@@ -1,8 +1,8 @@
-import { formatDistanceToNow } from 'date-fns';
-import { Check, Clock, MessageCircle, ChevronUp, Bookmark } from 'lucide-react';
-import Markdown from 'markdown-to-jsx';
-import type { Bounty } from '../types';
-import { Avatar, AvatarFallback, AvatarImage } from './ui';
+import { formatDistanceToNow } from "date-fns";
+import { Check, Clock, MessageCircle, ChevronUp, Bookmark } from "lucide-react";
+import Markdown from "markdown-to-jsx";
+import type { Bounty } from "../types";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui";
 
 interface BountyCardProps {
   bounty: Bounty;
@@ -23,13 +23,13 @@ export function BountyCard({ bounty, onClick }: BountyCardProps) {
   const handleClick = onClick;
 
   const handleKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === 'Enter' || event.key === ' ') {
+    if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       handleClick();
     }
   };
 
-  const creatorName = bounty.creator?.name || 'Anonymous';
+  const creatorName = bounty.creator?.name || "Anonymous";
   const creatorInitial = creatorName.charAt(0).toUpperCase();
   const creatorImage = bounty.creator?.image;
   const amount = (bounty.amount || 0) as number;
@@ -47,7 +47,7 @@ export function BountyCard({ bounty, onClick }: BountyCardProps) {
       <div className="flex w-full items-start justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0 flex-1">
           <Avatar className="h-10 w-10 flex-shrink-0">
-            <AvatarImage alt={creatorName} src={creatorImage || ''} />
+            <AvatarImage alt={creatorName} src={creatorImage || ""} />
             <AvatarFallback className="bg-muted text-muted-foreground">
               {creatorInitial}
             </AvatarFallback>
@@ -61,9 +61,9 @@ export function BountyCard({ bounty, onClick }: BountyCardProps) {
                 <Check className="-rotate-45 h-2.5 w-2.5 transform text-white" />
               </div>
             </div>
-             <span className="text-gray-400 text-xs capitalize">
-              {bounty.status.replaceAll('_', ' ')}
-             </span>
+            <span className="text-gray-400 text-xs capitalize">
+              {bounty.status.replaceAll("_", " ")}
+            </span>
           </div>
         </div>
         <div className="flex items-center gap-2 flex-shrink-0">
@@ -74,7 +74,7 @@ export function BountyCard({ bounty, onClick }: BountyCardProps) {
               e.stopPropagation();
             }}
             type="button"
-            aria-label={bounty.isVoted ? 'Remove upvote' : 'Upvote bounty'}
+            aria-label={bounty.isVoted ? "Remove upvote" : "Upvote bounty"}
             aria-pressed={bounty.isVoted}
           >
             <ChevronUp className="h-4 w-4" />
@@ -87,10 +87,14 @@ export function BountyCard({ bounty, onClick }: BountyCardProps) {
               e.stopPropagation();
             }}
             type="button"
-            aria-label={bounty.bookmarked ? 'Remove bookmark' : 'Bookmark bounty'}
+            aria-label={
+              bounty.bookmarked ? "Remove bookmark" : "Bookmark bounty"
+            }
             aria-pressed={bounty.bookmarked}
           >
-            <Bookmark className={`h-4 w-4 ${bounty.bookmarked ? 'fill-white text-white' : ''}`} />
+            <Bookmark
+              className={`h-4 w-4 ${bounty.bookmarked ? "fill-white text-white" : ""}`}
+            />
           </button>
           {/* Reward */}
           <span className="font-semibold text-green-400 text-sm whitespace-nowrap">
@@ -111,11 +115,11 @@ export function BountyCard({ bounty, onClick }: BountyCardProps) {
                 options={{
                   forceBlock: true,
                   overrides: {
-                    p: { component: 'p', props: { className: 'inline' } },
+                    p: { component: "p", props: { className: "inline" } },
                   },
                 }}
               >
-                {bounty.description || ''}
+                {bounty.description || ""}
               </Markdown>
             </div>
           </div>
@@ -138,7 +142,10 @@ export function BountyCard({ bounty, onClick }: BountyCardProps) {
         </div>
         <div className="flex items-center gap-1">
           <MessageCircle aria-hidden="true" className="h-4 w-4 flex-shrink-0" />
-          <span>{bounty.commentCount ?? 0} {(bounty.commentCount ?? 0) === 1 ? 'comment' : 'comments'}</span>
+          <span>
+            {bounty.commentCount ?? 0}{" "}
+            {(bounty.commentCount ?? 0) === 1 ? "comment" : "comments"}
+          </span>
         </div>
       </div>
     </div>

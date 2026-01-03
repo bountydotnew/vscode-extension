@@ -23,8 +23,8 @@
   if (refreshBtn) {
     refreshBtn.addEventListener("click", () => {
       vscode.postMessage({ type: "fetchBounties", params: {} });
-      if (loadingDiv) loadingDiv.style.display = "flex";
-      if (bountiesContainer) bountiesContainer.innerHTML = "";
+      if (loadingDiv) {loadingDiv.style.display = "flex";}
+      if (bountiesContainer) {bountiesContainer.innerHTML = "";}
     });
   }
 
@@ -61,12 +61,12 @@
         break;
 
       case "bountiesLoaded":
-        if (loadingDiv) loadingDiv.style.display = "none";
+        if (loadingDiv) {loadingDiv.style.display = "none";}
         displayBounties(message.bounties);
         break;
 
       case "error":
-        if (loadingDiv) loadingDiv.style.display = "none";
+        if (loadingDiv) {loadingDiv.style.display = "none";}
         showError(message.message || "An error occurred");
         break;
     }
@@ -87,7 +87,7 @@
   }
 
   function formatCurrency(amount) {
-    if (!amount || amount === 0) return "N/A";
+    if (!amount || amount === 0) {return "N/A";}
     return `$${amount.toLocaleString()}`;
   }
 
@@ -120,7 +120,7 @@
   }
 
   function displayBounties(bounties) {
-    if (!bountiesContainer) return;
+    if (!bountiesContainer) {return;}
 
     if (!bounties || bounties.length === 0) {
       bountiesContainer.innerHTML = `
@@ -204,7 +204,7 @@
   }
 
   function escapeHtml(text) {
-    if (!text) return "";
+    if (!text) {return "";}
     const div = document.createElement("div");
     div.textContent = String(text);
     return div.innerHTML;
